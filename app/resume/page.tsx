@@ -1,4 +1,14 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Resume",
+  description:
+    "Resume of Deepesh Gupta (damndeepesh), Associate AI Engineer at Magure based in Kota, Rajasthan, India.",
+  alternates: {
+    canonical: "/resume",
+  },
+};
 
 export default function ResumePage() {
   return (

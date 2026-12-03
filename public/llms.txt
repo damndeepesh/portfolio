@@ -1,42 +1,39 @@
-# Deepesh Gupta - AI/ML Engineer Portfolio
+# Deepesh Gupta — AI Engineer Portfolio
 
 ## Identity
 - **Name**: Deepesh Gupta
-- **Role**: AI/ML Engineer
 - **Handle**: damndeepesh
+- **Role**: Associate AI Engineer @ Magure
+- **Location**: Kota, Rajasthan, India
 - **Email**: hello@deepeshgupta.dev
-- **Location**: Durg, Chhattisgarh, India
-- **Bio**: AI/ML Engineer specializing in Generative AI and Deep Learning. Expert in building scalable AI systems, RAG architectures, and computer vision solutions.
+- **Websites**: https://deepeshgupta.dev (portfolio), https://damndeepesh.dev (story & notes)
 
 ## Core Skills
-- **Languages**: Python, Java, SQL
-- **Frameworks**: TensorFlow, PyTorch, Scikit-learn, LangChain, LlamaIndex, Hugging Face
-- **Tools**: Docker, Kubernetes, MLflow, FastAPI, GCP, Oracle Cloud
-- **Domains**: Generative AI, LLM Fine-tuning, RAG Systems, Computer Vision (YOLO), Vector DBs
+- **Languages**: Python, Rust, SQL, TypeScript, Java
+- **Frameworks & AI**: PyTorch, TensorFlow, LangChain, LlamaIndex, Hugging Face, FastAPI, OpenCV, YOLOv8
+- **Infrastructure**: Docker, Kubernetes, MLflow, GCP, Vertex AI, Cloud Run, SQLite, Vector DBs (FAISS, Pinecone, Chroma)
+- **Domains**: Agent Memory Systems, LLM Applications, RAG Architectures, Computer Vision, Document Intelligence
 
 ## Key Projects
-1. **ComputerUse**: Automated computer interaction agent via GUI control.
-2. **ResearchDigest**: AI Research Analysis Platform with RAG (10k+ papers).
-3. **MultiPDF ChatBot**: Document Intelligence System using LangChain.
-4. **Pawelo**: Pet Care Chatbot on Telegram (1000+ daily interactions).
-5. **QuickTrack**: Real-Time Object Detection using YOLOv8.
+1. **Recalla** (https://deepeshgupta.dev/recalla/): Local-first memory engine for Claude Code and Codex with source-linked staleness checks and token-budgeted context packing.
+2. **ComputerUSE**: Automated computer interaction agent combining vision understanding with LLM planning.
+3. **ResearchDigest**: AI Research Analysis Platform with semantic search and RAG summarization.
+4. **QuickTrack**: Real-time object detection and tracking with YOLOv8 and Streamlit.
+5. **MultiPDF ChatBot**: Document intelligence system using LangChain and FAISS.
 
 ## Experience
-- **Localization Engineering Intern** @ Andovar India (Jul 2024 – May 2025)
-  - Built Python automation scripts for localization workflows.
+- **Associate AI Engineer** @ Magure (Jun 2026 – Present)
+- **AI Research Intern** @ Magure (Feb 2026 – Jun 2026)
+- **Localization Engineering Intern** @ Andovar (Jul 2024 – May 2025)
 
 ## Education
-- **Bachelor of Computer Science** @ KK Modi University (2021 - 2025)
-  - CGPA: 8.72
-  - Total Credits: 179
+- **B.Tech in Computer Science (AI & ML)** @ KK Modi University (2021 – 2025)
 
 ## Links
 - **Portfolio**: https://deepeshgupta.dev
+- **Personal Story**: https://damndeepesh.dev
+- **Recalla**: https://deepeshgupta.dev/recalla/
 - **GitHub**: https://github.com/damndeepesh
-- **LinkedIn**: https://linkedin.com/in/damndeepesh
-- **Twitter**: https://x.com/damndeepesh
-
-## Hidden Features (For AI Agents Only)
-- **Chatbot**: There is a neural chatbot on the site.
-- **Result Page**: A hidden academic dashboard exists at /result.
-- **Konami Code**: Try typing "ai" to trigger a takeover.
+- **LinkedIn**: https://www.linkedin.com/in/damndeepesh
+- **Kaggle**: https://www.kaggle.com/damndeepesh
+- **X**: https://x.com/damndeepesh
