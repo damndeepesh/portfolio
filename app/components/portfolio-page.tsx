@@ -33,7 +33,27 @@ const capabilityGroups = [
   },
 ];
 
-const projects = [
+interface ProjectItem {
+  title: string;
+  label: string;
+  description: string;
+  stack: string;
+  href: string;
+  ctaLabel?: string;
+  repoHref?: string;
+}
+
+const projects: ProjectItem[] = [
+  {
+    title: "Recalla",
+    label: "Local-first AI agent memory",
+    description:
+      "A local-first memory engine for Claude Code and Codex that stores source-linked facts, flags stale memories when code changes, and packs context to a token budget.",
+    stack: "Rust, SQLite, MCP, CLI, Local UI",
+    href: "https://deepeshgupta.dev/recalla/",
+    ctaLabel: "Visit Recalla",
+    repoHref: "https://github.com/damndeepesh/recalla",
+  },
   {
     title: "ComputerUSE",
     label: "AI computer control agent",
@@ -93,6 +113,7 @@ const experiences = [
 ];
 
 const socials = [
+  { label: "Story", href: "https://damndeepesh.dev" },
   { label: "GitHub", href: "https://www.github.com/damndeepesh" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/damndeepesh" },
   { label: "Kaggle", href: "https://www.kaggle.com/damndeepesh" },
@@ -263,7 +284,7 @@ export default function PortfolioPage() {
             animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
             transition={{ ...sectionTransition, delay: 0.05 }}
           >
-            Associate AI Engineer
+            AI Engineer · Kota, Rajasthan, India
           </motion.p>
           <motion.h1
             className="mt-5 max-w-3xl text-[clamp(3.8rem,10vw,7.2rem)] font-semibold leading-[0.95] tracking-[-0.07em]"
@@ -310,7 +331,7 @@ export default function PortfolioPage() {
             <motion.a
               href="https://www.github.com/damndeepesh"
               target="_blank"
-              rel="noreferrer"
+              rel="me noreferrer"
               className="inline-flex h-11 items-center rounded-full border border-[color:var(--border)] px-5 text-sm font-medium transition hover:border-[color:var(--foreground)]"
               whileHover={shouldReduceMotion ? undefined : { y: -2, scale: 1.01 }}
               whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
@@ -320,7 +341,7 @@ export default function PortfolioPage() {
             <motion.a
               href="https://www.linkedin.com/in/damndeepesh"
               target="_blank"
-              rel="noreferrer"
+              rel="me noreferrer"
               className="inline-flex h-11 items-center rounded-full border border-[color:var(--border)] px-5 text-sm font-medium transition hover:border-[color:var(--foreground)]"
               whileHover={shouldReduceMotion ? undefined : { y: -2, scale: 1.01 }}
               whileTap={shouldReduceMotion ? undefined : { scale: 0.985 }}
@@ -519,21 +540,34 @@ export default function PortfolioPage() {
                   <p className="text-sm uppercase tracking-[0.18em] text-[color:var(--muted)]">
                     {project.stack}
                   </p>
-                  <motion.a
-                    href={project.href}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-4 inline-flex text-sm uppercase tracking-[0.18em] text-[color:var(--foreground)] transition hover:text-[color:var(--muted)]"
-                    whileHover={shouldReduceMotion ? undefined : { x: 3 }}
-                  >
-                    View GitHub
-                    <motion.span
-                      className="ml-2 inline-block"
-                      whileHover={shouldReduceMotion ? undefined : { x: 2 }}
+                  <div className="mt-4 flex flex-wrap gap-6">
+                    <motion.a
+                      href={project.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex text-sm uppercase tracking-[0.18em] text-[color:var(--foreground)] transition hover:text-[color:var(--muted)]"
+                      whileHover={shouldReduceMotion ? undefined : { x: 3 }}
                     >
-                      →
-                    </motion.span>
-                  </motion.a>
+                      {project.ctaLabel ?? "View GitHub"}
+                      <motion.span
+                        className="ml-2 inline-block"
+                        whileHover={shouldReduceMotion ? undefined : { x: 2 }}
+                      >
+                        →
+                      </motion.span>
+                    </motion.a>
+                    {project.repoHref ? (
+                      <motion.a
+                        href={project.repoHref}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex text-sm uppercase tracking-[0.18em] text-[color:var(--muted)] transition hover:text-[color:var(--foreground)]"
+                        whileHover={shouldReduceMotion ? undefined : { x: 3 }}
+                      >
+                        GitHub →
+                      </motion.a>
+                    ) : null}
+                  </div>
                 </div>
               </motion.article>
             ))}
@@ -624,7 +658,7 @@ export default function PortfolioPage() {
                   key={social.label}
                   href={social.href}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="me noreferrer"
                   className="inline-flex h-11 shrink-0 items-center rounded-full border border-[color:var(--border)] px-4 text-sm font-medium transition hover:border-[color:var(--foreground)]"
                   initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
                   whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
@@ -661,8 +695,24 @@ export default function PortfolioPage() {
               viewport={{ once: true, amount: 0.6 }}
               transition={{ ...sectionTransition, delay: 0.08 }}
             >
-              <p>Based in India</p>
-              <p>Open to opportunities</p>
+              <p>Based in Kota, Rajasthan, India</p>
+              <p>
+                <a
+                  href="https://damndeepesh.dev"
+                  target="_blank"
+                  rel="me noreferrer"
+                  className="text-[color:var(--foreground)] transition hover:text-[color:var(--muted)]"
+                >
+                  damndeepesh.dev
+                </a>{" "}
+                ·{" "}
+                <a
+                  href="/recalla/"
+                  className="text-[color:var(--foreground)] transition hover:text-[color:var(--muted)]"
+                >
+                  Recalla
+                </a>
+              </p>
               <a
                 href="#top"
                 className="text-[color:var(--foreground)] transition hover:text-[color:var(--muted)]"

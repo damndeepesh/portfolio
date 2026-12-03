@@ -1,41 +1,166 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
+const siteUrl = "https://deepeshgupta.dev";
+const siteTitle =
+  "Deepesh Gupta (damndeepesh) — AI Engineer in Kota, Rajasthan, India";
+const siteDescription =
+  "AI Engineer based in Kota, Rajasthan, India (Associate AI Engineer at Magure). Building local-first agent memory (Recalla), production LLM applications, RAG systems, and computer vision pipelines.";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      url: siteUrl,
+      name: "Deepesh Gupta — AI Engineer",
+      alternateName: "damndeepesh",
+      description: siteDescription,
+      inLanguage: "en-IN",
+      publisher: { "@id": `${siteUrl}/#person` },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${siteUrl}/#profile`,
+      url: siteUrl,
+      name: siteTitle,
+      description: siteDescription,
+      isPartOf: { "@id": `${siteUrl}/#website` },
+      mainEntity: { "@id": `${siteUrl}/#person` },
+      dateModified: "2026-12-03",
+    },
+    {
+      "@type": "Person",
+      "@id": `${siteUrl}/#person`,
+      name: "Deepesh Gupta",
+      givenName: "Deepesh",
+      familyName: "Gupta",
+      alternateName: ["damndeepesh", "Deepesh"],
+      url: siteUrl,
+      mainEntityOfPage: `${siteUrl}/`,
+      email: "mailto:hello@deepeshgupta.dev",
+      jobTitle: "Associate AI Engineer",
+      description: siteDescription,
+      nationality: {
+        "@type": "Country",
+        name: "India",
+      },
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Kota",
+        addressRegion: "Rajasthan",
+        addressCountry: "IN",
+      },
+      homeLocation: {
+        "@type": "Place",
+        name: "Kota, Rajasthan, India",
+      },
+      worksFor: {
+        "@type": "Organization",
+        name: "Magure",
+      },
+      alumniOf: {
+        "@type": "CollegeOrUniversity",
+        name: "KK Modi University",
+      },
+      knowsAbout: [
+        "Artificial Intelligence",
+        "Machine Learning",
+        "Large Language Models (LLMs)",
+        "Agent Memory Systems",
+        "Retrieval-Augmented Generation (RAG)",
+        "Computer Vision",
+        "Object Detection",
+        "PyTorch",
+        "LangChain",
+        "Python",
+        "Rust",
+      ],
+      sameAs: [
+        "https://damndeepesh.dev",
+        "https://github.com/damndeepesh",
+        "https://www.linkedin.com/in/damndeepesh",
+        "https://www.kaggle.com/damndeepesh",
+        "https://x.com/damndeepesh",
+        "https://deepeshgupta.dev/recalla/",
+      ],
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${siteUrl}/recalla/#software`,
+      name: "Recalla",
+      applicationCategory: "DeveloperApplication",
+      operatingSystem: "macOS, Linux",
+      url: `${siteUrl}/recalla/`,
+      codeRepository: "https://github.com/damndeepesh/recalla",
+      author: { "@id": `${siteUrl}/#person` },
+      description:
+        "Local-first memory engine for Claude Code, Codex, and coding agents with source-linked staleness checks and token-budgeted context packing.",
+    },
+  ],
+};
+
 export const metadata: Metadata = {
-  title: "Deepesh Gupta | AI/ML Engineer",
-  description:
-    "Portfolio of Deepesh Gupta, also known as damndeepesh, focused on generative AI, document intelligence, and computer vision systems.",
+  title: {
+    default: siteTitle,
+    template: "%s | Deepesh Gupta (damndeepesh)",
+  },
+  description: siteDescription,
   icons: {
     icon: "/icon.svg",
   },
-  metadataBase: new URL("https://deepeshgupta.dev"),
+  metadataBase: new URL(siteUrl),
   alternates: {
     canonical: "/",
   },
+  authors: [{ name: "Deepesh Gupta", url: siteUrl }],
+  creator: "Deepesh Gupta",
+  publisher: "Deepesh Gupta",
+  category: "technology",
   keywords: [
     "Deepesh Gupta",
     "damndeepesh",
+    "AI Engineer",
+    "AI Engineer India",
+    "AI Engineer Rajasthan",
+    "AI Engineer Kota",
     "AI/ML Engineer",
-    "Computer Vision",
-    "Object Detection",
+    "Machine Learning Engineer India",
+    "LLM Engineer",
     "RAG Systems",
-    "Document Intelligence",
-    "Kaggle",
+    "Computer Vision Engineer",
+    "Recalla",
+    "Magure",
   ],
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-snippet": -1,
+      "max-image-preview": "large",
+      "max-video-preview": -1,
+    },
+  },
   openGraph: {
-    title: "Deepesh Gupta | AI/ML Engineer",
-    description:
-      "Portfolio of Deepesh Gupta, also known as damndeepesh, featuring AI/ML engineering work across computer vision, RAG systems, and practical AI products.",
-    url: "https://deepeshgupta.dev",
-    siteName: "Deepesh Gupta Portfolio",
-    locale: "en_US",
-    type: "website",
+    title: siteTitle,
+    description: siteDescription,
+    url: siteUrl,
+    siteName: "Deepesh Gupta — AI Engineer",
+    locale: "en_IN",
+    alternateLocale: ["en_US"],
+    type: "profile",
+    firstName: "Deepesh",
+    lastName: "Gupta",
+    username: "damndeepesh",
   },
   twitter: {
-    card: "summary",
-    title: "Deepesh Gupta | AI/ML Engineer",
-    description:
-      "Portfolio of Deepesh Gupta, also known as damndeepesh, featuring computer vision, RAG systems, document intelligence, and practical AI engineering work.",
+    card: "summary_large_image",
+    title: siteTitle,
+    description: siteDescription,
+    creator: "@damndeepesh",
   },
 };
 
@@ -54,6 +179,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning className="h-full antialiased">
+      <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+        />
+      </head>
       <body className="min-h-full flex flex-col">{children}</body>
     </html>
   );
