@@ -7,98 +7,103 @@ const siteTitle =
 const siteDescription =
   "AI Engineer based in Kota, Rajasthan, India (Associate AI Engineer at Magure). Building local-first agent memory (Recalla), production LLM applications, RAG systems, and computer vision pipelines.";
 
-const structuredData = {
+const profileSchema = {
   "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": `${siteUrl}/#website`,
-      url: siteUrl,
-      name: "Deepesh Gupta — AI Engineer",
-      alternateName: "damndeepesh",
-      description: siteDescription,
-      inLanguage: "en-IN",
-      publisher: { "@id": `${siteUrl}/#person` },
+  "@type": "ProfilePage",
+  dateCreated: "2025-01-01T00:00:00+05:30",
+  dateModified: "2026-12-03T21:10:00+05:30",
+  url: `${siteUrl}/`,
+  name: siteTitle,
+  description: siteDescription,
+  inLanguage: "en-IN",
+  mainEntity: {
+    "@type": "Person",
+    "@id": `${siteUrl}/#person`,
+    name: "Deepesh Gupta",
+    givenName: "Deepesh",
+    familyName: "Gupta",
+    alternateName: "damndeepesh",
+    identifier: "damndeepesh",
+    url: `${siteUrl}/`,
+    email: "mailto:hello@deepeshgupta.dev",
+    jobTitle: "Associate AI Engineer",
+    description: siteDescription,
+    nationality: {
+      "@type": "Country",
+      name: "India",
     },
-    {
-      "@type": "ProfilePage",
-      "@id": `${siteUrl}/#profile`,
-      url: siteUrl,
-      name: siteTitle,
-      description: siteDescription,
-      isPartOf: { "@id": `${siteUrl}/#website` },
-      mainEntity: { "@id": `${siteUrl}/#person` },
-      dateModified: "2026-12-03",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Kota",
+      addressRegion: "Rajasthan",
+      addressCountry: "IN",
     },
-    {
-      "@type": "Person",
-      "@id": `${siteUrl}/#person`,
-      name: "Deepesh Gupta",
-      givenName: "Deepesh",
-      familyName: "Gupta",
-      alternateName: ["damndeepesh", "Deepesh"],
-      url: siteUrl,
-      mainEntityOfPage: `${siteUrl}/`,
-      email: "mailto:hello@deepeshgupta.dev",
-      jobTitle: "Associate AI Engineer",
-      description: siteDescription,
-      nationality: {
-        "@type": "Country",
-        name: "India",
-      },
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Kota",
-        addressRegion: "Rajasthan",
-        addressCountry: "IN",
-      },
-      homeLocation: {
-        "@type": "Place",
-        name: "Kota, Rajasthan, India",
-      },
-      worksFor: {
-        "@type": "Organization",
-        name: "Magure",
-      },
-      alumniOf: {
-        "@type": "CollegeOrUniversity",
-        name: "KK Modi University",
-      },
-      knowsAbout: [
-        "Artificial Intelligence",
-        "Machine Learning",
-        "Large Language Models (LLMs)",
-        "Agent Memory Systems",
-        "Retrieval-Augmented Generation (RAG)",
-        "Computer Vision",
-        "Object Detection",
-        "PyTorch",
-        "LangChain",
-        "Python",
-        "Rust",
-      ],
-      sameAs: [
-        "https://damndeepesh.dev",
-        "https://github.com/damndeepesh",
-        "https://www.linkedin.com/in/damndeepesh",
-        "https://www.kaggle.com/damndeepesh",
-        "https://x.com/damndeepesh",
-        "https://deepeshgupta.dev/recalla/",
-      ],
+    homeLocation: {
+      "@type": "Place",
+      name: "Kota, Rajasthan, India",
     },
-    {
-      "@type": "SoftwareApplication",
-      "@id": `${siteUrl}/recalla/#software`,
-      name: "Recalla",
-      applicationCategory: "DeveloperApplication",
-      operatingSystem: "macOS, Linux",
-      url: `${siteUrl}/recalla/`,
-      codeRepository: "https://github.com/damndeepesh/recalla",
-      author: { "@id": `${siteUrl}/#person` },
-      description:
-        "Local-first memory engine for Claude Code, Codex, and coding agents with source-linked staleness checks and token-budgeted context packing.",
+    worksFor: {
+      "@type": "Organization",
+      name: "Magure",
     },
-  ],
+    alumniOf: {
+      "@type": "CollegeOrUniversity",
+      name: "KK Modi University",
+    },
+    knowsAbout: [
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Large Language Models",
+      "Agent Memory Systems",
+      "Retrieval-Augmented Generation",
+      "Computer Vision",
+      "Object Detection",
+      "PyTorch",
+      "LangChain",
+      "Python",
+      "Rust",
+    ],
+    sameAs: [
+      "https://damndeepesh.dev",
+      "https://github.com/damndeepesh",
+      "https://www.linkedin.com/in/damndeepesh",
+      "https://www.kaggle.com/damndeepesh",
+      "https://x.com/damndeepesh",
+      "https://deepeshgupta.dev/recalla/",
+    ],
+  },
+};
+
+const websiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  url: `${siteUrl}/`,
+  name: "Deepesh Gupta — AI Engineer",
+  alternateName: "damndeepesh",
+  description: siteDescription,
+  inLanguage: "en-IN",
+  author: {
+    "@type": "Person",
+    name: "Deepesh Gupta",
+    url: `${siteUrl}/`,
+  },
+};
+
+const recallaSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  name: "Recalla",
+  description:
+    "Local-first memory engine for Claude Code, Codex, and coding agents with source-linked staleness checks and token-budgeted context packing.",
+  url: `${siteUrl}/recalla/`,
+  codeRepository: "https://github.com/damndeepesh/recalla",
+  programmingLanguage: "Rust",
+  runtimePlatform: "macOS, Linux",
+  author: {
+    "@type": "Person",
+    name: "Deepesh Gupta",
+    url: `${siteUrl}/`,
+  },
 };
 
 export const metadata: Metadata = {
@@ -182,7 +187,15 @@ export default function RootLayout({
       <head>
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(profileSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(recallaSchema) }}
         />
       </head>
       <body className="min-h-full flex flex-col">{children}</body>
