@@ -30,5 +30,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.7,
     },
+    {
+      url: "https://deepeshgupta.dev/vantage/",
+      lastModified: new Date("2026-12-04T05:40:00Z"),
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
   ];
 }
