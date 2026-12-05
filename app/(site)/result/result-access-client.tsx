@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 import { resultProfile, semesterResults } from "./data";
 import ResultDashboard from "./result-dashboard";
+import { triggerHaptic } from "@/lib/haptics";
 
 const storageKey = "deepesh-result-access";
 
@@ -49,9 +50,11 @@ export default function ResultAccessClient() {
 
     if (!isAllowed) {
       setError(true);
+      triggerHaptic("heavy");
       return;
     }
 
+    triggerHaptic("success");
     window.localStorage.setItem(storageKey, "1");
     window.dispatchEvent(new Event("result-access-change"));
     setError(false);
@@ -65,18 +68,20 @@ export default function ResultAccessClient() {
 
   if (!isUnlocked) {
     return (
-      <main className="min-h-screen bg-[color:var(--background)] text-[color:var(--foreground)]">
-        <div className="mx-auto flex min-h-screen w-full max-w-3xl items-center px-6 py-10 sm:px-10">
-          <div className="w-full rounded-[2rem] border border-[color:var(--border)] bg-[color:var(--panel)] p-8 sm:p-10">
-            <p className="text-sm uppercase tracking-[0.28em] text-[color:var(--muted)]">Protected Result</p>
-            <h1 className="mt-4 text-4xl font-semibold tracking-[-0.05em]">
-              B.Tech CSE 2021-2025 result dashboard
+      <section className="min-h-[85dvh] pt-24 pb-16 text-[color:var(--ink)]">
+        <div className="mx-auto flex min-h-[70dvh] w-full max-w-3xl items-center px-5 py-10 sm:px-8">
+          <div className="surface-card w-full rounded-3xl p-8 sm:p-10">
+            <p className="text-sm font-medium text-[color:var(--accent)]">
+              Protected Result
+            </p>
+            <h1 className="mt-4 text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">
+              B.Tech CSE 2021–2025 result dashboard
             </h1>
-            <p className="mt-4 max-w-xl text-base leading-8 text-[color:var(--muted)]">
+            <p className="mt-4 max-w-xl text-base leading-7 text-[color:var(--muted)]">
               Enter any approved password to unlock the complete semester-wise result, charts, and structured grade breakdown.
             </p>
 
-            <form onSubmit={handleUnlock} className="mt-10 space-y-4">
+            <form onSubmit={handleUnlock} className="mt-8 space-y-4">
               <label className="block">
                 <span className="mb-2 block text-sm text-[color:var(--muted)]">Password</span>
                 <input
@@ -84,24 +89,26 @@ export default function ResultAccessClient() {
                   name="password"
                   value={password}
                   onChange={(event) => setPassword(event.target.value)}
-                  className="w-full rounded-2xl border border-[color:var(--border)] bg-transparent px-4 py-3 outline-none transition focus:border-[color:var(--foreground)]"
+                  className="w-full rounded-xl border border-[color:var(--line-ui)] bg-[color:var(--elevated)] px-4 py-3 text-base text-[color:var(--ink)] transition focus:border-[color:var(--ink)]"
                   placeholder="Enter password"
                   required
                 />
               </label>
               {error ? (
-                <p className="text-sm text-red-400">Incorrect password. Try again.</p>
+                <p role="alert" className="text-sm text-[color:var(--accent)]">
+                  Incorrect password. Check the passcode and try again.
+                </p>
               ) : null}
               <div className="flex flex-wrap gap-3">
                 <button
                   type="submit"
-                  className="inline-flex h-11 items-center rounded-full bg-[color:var(--foreground)] px-5 text-sm font-medium text-[color:var(--background)]"
+                  className="inline-flex h-11 items-center rounded-full bg-[color:var(--accent)] px-6 text-sm font-medium text-[color:var(--accent-ink)]"
                 >
                   Unlock result
                 </button>
                 <Link
                   href="/"
-                  className="inline-flex h-11 items-center rounded-full border border-[color:var(--border)] px-5 text-sm font-medium transition hover:border-[color:var(--foreground)]"
+                  className="inline-flex h-11 items-center rounded-full border border-[color:var(--line-ui)] px-5 text-sm font-medium transition hover:border-[color:var(--ink)]"
                 >
                   Back to portfolio
                 </Link>
@@ -109,33 +116,38 @@ export default function ResultAccessClient() {
             </form>
 
             <p className="mt-8 text-sm leading-7 text-[color:var(--muted)]">
-              This is a client-side privacy gate for convenience. It keeps the page hidden in normal use, but it is not a strong security boundary.
+              This is a client-side privacy gate for convenience. It keeps the page hidden in normal use, but is not a cryptographic security boundary.
             </p>
           </div>
         </div>
-      </main>
+      </section>
     );
   }
 
   return (
-    <main className="min-h-screen bg-[color:var(--background)] text-[color:var(--foreground)]">
-      <div className="mx-auto w-full max-w-7xl px-6 py-6 sm:px-10 lg:px-12">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[color:var(--border)] pb-5">
+    <section className="min-h-[85dvh] pt-28 pb-16 text-[color:var(--ink)]">
+      <div className="mx-auto w-full max-w-[1260px] px-6 py-6 sm:px-10 lg:px-12">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[color:var(--line)] pb-5">
           <div>
-            <p className="text-sm uppercase tracking-[0.28em] text-[color:var(--muted)]">KK Modi University</p>
-            <h1 className="mt-2 text-3xl font-semibold tracking-[-0.04em]">B.Tech CSE 2021-2025 Result</h1>
+            <p
+              className="text-xs uppercase tracking-[0.06em] text-[color:var(--muted)]"
+              style={{ fontFamily: "var(--f-mono)" }}
+            >
+              KK Modi University
+            </p>
+            <h1 className="mt-2 text-3xl font-semibold tracking-[-0.03em]">B.Tech CSE 2021–2025 Result</h1>
           </div>
           <div className="flex flex-wrap gap-3">
             <Link
               href="/"
-              className="inline-flex h-11 items-center rounded-full border border-[color:var(--border)] px-5 text-sm font-medium transition hover:border-[color:var(--foreground)]"
+              className="inline-flex h-11 items-center rounded-full border border-[color:var(--line-ui)] px-5 text-sm font-medium transition hover:border-[color:var(--ink)]"
             >
               Back to portfolio
             </Link>
             <button
               type="button"
               onClick={handleLock}
-              className="inline-flex h-11 items-center rounded-full bg-[color:var(--foreground)] px-5 text-sm font-medium text-[color:var(--background)]"
+              className="inline-flex h-11 items-center rounded-full bg-[color:var(--ink)] px-5 text-sm font-medium text-[color:var(--ground)]"
             >
               Lock page
             </button>
@@ -146,6 +158,6 @@ export default function ResultAccessClient() {
           <ResultDashboard profile={resultProfile} semesters={semesterResults} />
         </div>
       </div>
-    </main>
+    </section>
   );
 }

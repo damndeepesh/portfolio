@@ -1,17 +1,22 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import { geist, instrumentSerif, geistMono } from "./fonts";
+import { THEME_INIT_SCRIPT } from "@/lib/theme";
+import { siteIdentity } from "@/data/site";
+import { ThemeWave } from "@/components/ThemeWave";
+import { Motion } from "@/components/Motion";
+import { BootLoader } from "@/components/BootLoader";
 
-const siteUrl = "https://deepeshgupta.dev";
-const siteTitle =
-  "Deepesh Gupta (damndeepesh) — AI Engineer in Kota, Rajasthan, India";
+const siteUrl = siteIdentity.url;
+const siteTitle = `${siteIdentity.name} | Associate AI Engineer`;
 const siteDescription =
-  "AI Engineer based in Kota, Rajasthan, India (Associate AI Engineer at Magure). Building local-first agent memory (Recalla), production LLM applications, RAG systems, and computer vision pipelines.";
+  "Associate AI Engineer at Magure building MagOneAI, enterprise MCP infrastructure, local-first agent memory (Recalla), and post-quantum security tooling (Vantage).";
 
 const profileSchema = {
   "@context": "https://schema.org",
   "@type": "ProfilePage",
   dateCreated: "2025-01-01T00:00:00+05:30",
-  dateModified: "2026-12-03T21:10:00+05:30",
+  dateModified: "2026-12-06T03:00:00+05:30",
   url: `${siteUrl}/`,
   name: siteTitle,
   description: siteDescription,
@@ -19,14 +24,14 @@ const profileSchema = {
   mainEntity: {
     "@type": "Person",
     "@id": `${siteUrl}/#person`,
-    name: "Deepesh Gupta",
+    name: siteIdentity.name,
     givenName: "Deepesh",
     familyName: "Gupta",
-    alternateName: "damndeepesh",
-    identifier: "damndeepesh",
+    alternateName: siteIdentity.handle,
+    identifier: siteIdentity.handle,
     url: `${siteUrl}/`,
-    email: "mailto:hello@deepeshgupta.dev",
-    jobTitle: "Associate AI Engineer",
+    email: `mailto:${siteIdentity.email}`,
+    jobTitle: siteIdentity.role,
     description: siteDescription,
     nationality: {
       "@type": "Country",
@@ -34,17 +39,18 @@ const profileSchema = {
     },
     address: {
       "@type": "PostalAddress",
-      addressLocality: "Kota",
-      addressRegion: "Rajasthan",
+      addressLocality: "Raipur",
+      addressRegion: "Chhattisgarh",
       addressCountry: "IN",
     },
     homeLocation: {
       "@type": "Place",
-      name: "Kota, Rajasthan, India",
+      name: "Raipur, India",
     },
     worksFor: {
       "@type": "Organization",
-      name: "Magure",
+      name: siteIdentity.company,
+      url: siteIdentity.links.magoneai,
     },
     alumniOf: {
       "@type": "CollegeOrUniversity",
@@ -52,24 +58,22 @@ const profileSchema = {
     },
     knowsAbout: [
       "Artificial Intelligence",
-      "Machine Learning",
-      "Large Language Models",
+      "Model Context Protocol (MCP)",
       "Agent Memory Systems",
+      "Multi-Agent Orchestration",
       "Retrieval-Augmented Generation",
-      "Computer Vision",
-      "Object Detection",
-      "PyTorch",
-      "LangChain",
-      "Python",
+      "Post-Quantum Cryptography",
       "Rust",
+      "Python",
+      "TypeScript",
     ],
     sameAs: [
-      "https://damndeepesh.dev",
-      "https://github.com/damndeepesh",
-      "https://www.linkedin.com/in/damndeepesh",
-      "https://www.kaggle.com/damndeepesh",
-      "https://x.com/damndeepesh",
-      "https://deepeshgupta.dev/recalla/",
+      siteIdentity.links.github,
+      siteIdentity.links.linkedin,
+      siteIdentity.links.kaggle,
+      siteIdentity.links.x,
+      `${siteUrl}/recalla/`,
+      `${siteUrl}/vantage/`,
     ],
   },
 };
@@ -78,13 +82,13 @@ const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   url: `${siteUrl}/`,
-  name: "Deepesh Gupta — AI Engineer",
-  alternateName: "damndeepesh",
+  name: `${siteIdentity.name} — ${siteIdentity.role}`,
+  alternateName: siteIdentity.handle,
   description: siteDescription,
   inLanguage: "en-IN",
   author: {
     "@type": "Person",
-    name: "Deepesh Gupta",
+    name: siteIdentity.name,
     url: `${siteUrl}/`,
   },
 };
@@ -94,14 +98,14 @@ const recallaSchema = {
   "@type": "SoftwareSourceCode",
   name: "Recalla",
   description:
-    "Local-first memory engine for Claude Code, Codex, and coding agents with source-linked staleness checks and token-budgeted context packing.",
+    "Local-first Rust memory engine for Claude Code, Codex, and coding agents with code-anchored provenance, contradiction superseding, and explainable context packing.",
   url: `${siteUrl}/recalla/`,
   codeRepository: "https://github.com/damndeepesh/recalla",
   programmingLanguage: "Rust",
   runtimePlatform: "macOS, Linux",
   author: {
     "@type": "Person",
-    name: "Deepesh Gupta",
+    name: siteIdentity.name,
     url: `${siteUrl}/`,
   },
 };
@@ -109,7 +113,7 @@ const recallaSchema = {
 export const metadata: Metadata = {
   title: {
     default: siteTitle,
-    template: "%s | Deepesh Gupta (damndeepesh)",
+    template: "%s | Deepesh Gupta",
   },
   description: siteDescription,
   icons: {
@@ -119,24 +123,20 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  authors: [{ name: "Deepesh Gupta", url: siteUrl }],
-  creator: "Deepesh Gupta",
-  publisher: "Deepesh Gupta",
+  authors: [{ name: siteIdentity.name, url: siteUrl }],
+  creator: siteIdentity.name,
+  publisher: siteIdentity.name,
   category: "technology",
   keywords: [
     "Deepesh Gupta",
     "damndeepesh",
-    "AI Engineer",
-    "AI Engineer India",
-    "AI Engineer Rajasthan",
-    "AI Engineer Kota",
-    "AI/ML Engineer",
-    "Machine Learning Engineer India",
-    "LLM Engineer",
-    "RAG Systems",
-    "Computer Vision Engineer",
-    "Recalla",
     "Magure",
+    "MagOneAI",
+    "Associate AI Engineer",
+    "MCP",
+    "Recalla",
+    "Vantage",
+    "Rust",
   ],
   robots: {
     index: true,
@@ -153,27 +153,27 @@ export const metadata: Metadata = {
     title: siteTitle,
     description: siteDescription,
     url: siteUrl,
-    siteName: "Deepesh Gupta — AI Engineer",
+    siteName: "Deepesh Gupta Portfolio",
     locale: "en_IN",
     alternateLocale: ["en_US"],
     type: "profile",
     firstName: "Deepesh",
     lastName: "Gupta",
-    username: "damndeepesh",
+    username: siteIdentity.handle,
   },
   twitter: {
     card: "summary_large_image",
     title: siteTitle,
     description: siteDescription,
-    creator: "@damndeepesh",
+    creator: `@${siteIdentity.handle}`,
   },
 };
 
 export const viewport: Viewport = {
   colorScheme: "light dark",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f1e8" },
-    { media: "(prefers-color-scheme: dark)", color: "#111111" },
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#08090A" },
   ],
 };
 
@@ -183,8 +183,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className="h-full antialiased">
+    <html
+      lang="en"
+      suppressHydrationWarning
+      className={`${geist.variable} ${instrumentSerif.variable} ${geistMono.variable} h-full`}
+    >
       <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(profileSchema) }}
@@ -198,7 +203,17 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(recallaSchema) }}
         />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+
+        <div id="curtain" aria-hidden="true">
+          <div className="curtain__panel" />
+        </div>
+
+        <BootLoader />
+        <ThemeWave />
+        <Motion />
+      </body>
     </html>
   );
 }

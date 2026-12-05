@@ -1,7 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { motion } from "motion/react";
+import { useMemo, useRef, useState } from "react";
+import { ensureGsap, gsap, useGSAP } from "@/engine/gsap";
+import { ease, prefersReducedMotion } from "@/engine/env";
 import type { SemesterResult } from "./data";
 
 type ResultDashboardProps = {
@@ -40,6 +41,7 @@ export default function ResultDashboard({
   profile,
   semesters,
 }: ResultDashboardProps) {
+  const barsRef = useRef<HTMLDivElement>(null);
   const [selectedId, setSelectedId] = useState(semesters.at(-1)?.id ?? semesters[0].id);
   const [activePoint, setActivePoint] = useState<{
     x: number;
@@ -66,6 +68,38 @@ export default function ResultDashboard({
     560,
     220,
     24,
+  );
+
+  useGSAP(
+    () => {
+      ensureGsap();
+      const container = barsRef.current;
+      if (!container) return;
+      const bars = container.querySelectorAll<HTMLElement>("[data-bar-fill]");
+      if (!bars.length) return;
+
+      if (prefersReducedMotion()) {
+        gsap.set(bars, { scaleX: 1 });
+        return;
+      }
+
+      gsap.fromTo(
+        bars,
+        { scaleX: 0 },
+        {
+          scaleX: 1,
+          duration: 0.85,
+          stagger: 0.05,
+          ease: ease.out,
+          scrollTrigger: {
+            trigger: container,
+            start: "top 88%",
+            once: true,
+          },
+        },
+      );
+    },
+    { scope: barsRef },
   );
 
   return (
@@ -194,22 +228,22 @@ export default function ResultDashboard({
           </div>
         </div>
 
-        <div className="rounded-[2rem] border border-[color:var(--border)] bg-[color:var(--panel)] p-6">
+        <div ref={barsRef} className="rounded-[2rem] border border-[color:var(--border)] bg-[color:var(--panel)] p-6">
           <p className="text-xs uppercase tracking-[0.22em] text-[color:var(--muted)]">Marks Percentage</p>
           <div className="mt-6 space-y-4">
             {semesters.map((semester, index) => (
               <div key={semester.id} className="space-y-2">
                 <div className="flex items-center justify-between text-sm">
                   <span>{semester.label}</span>
-                  <span className="text-[color:var(--muted)]">{marksPercentages[index]}%</span>
+                  <span className="text-[color:var(--muted)]" style={{ fontVariantNumeric: "tabular-nums" }}>
+                    {marksPercentages[index]}%
+                  </span>
                 </div>
-                <div className="h-2 rounded-full bg-[color:var(--surface)]">
-                  <motion.div
-                    className="h-full rounded-full bg-[color:var(--foreground)]"
-                    initial={{ width: 0 }}
-                    whileInView={{ width: `${marksPercentages[index]}%` }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.8, delay: index * 0.05 }}
+                <div className="h-2 overflow-hidden rounded-full bg-[color:var(--surface)]">
+                  <div
+                    data-bar-fill
+                    className="h-full origin-left rounded-full bg-[color:var(--foreground)]"
+                    style={{ width: `${marksPercentages[index]}%` }}
                   />
                 </div>
               </div>

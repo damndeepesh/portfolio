@@ -1,90 +1,393 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f5f1e8;
-  --foreground: #111111;
-  --muted: #5f5a52;
-  --border: rgba(17, 17, 17, 0.12);
-  --panel: rgba(255, 255, 255, 0.45);
-  --surface: rgba(212, 204, 188, 0.35);
-  --signature-filter: none;
-}
+  --f-display: var(--font-geist), -apple-system, BlinkMacSystemFont, sans-serif;
+  --f-sans: var(--font-geist), -apple-system, BlinkMacSystemFont, sans-serif;
+  --f-serif: var(--font-instrument-serif), Georgia, serif;
+  --f-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #111111;
-    --foreground: #f5f1e8;
-    --muted: #b7aea2;
-    --border: rgba(245, 241, 232, 0.16);
-    --panel: rgba(255, 255, 255, 0.03);
-    --surface: rgba(255, 255, 255, 0.05);
-    --signature-filter: invert(1);
-  }
-}
+  --t-mega: clamp(3.35rem, 8.4vw, 8.5rem);
+  --t-xl: clamp(1.85rem, 2.5vw, 2.75rem);
+  --t-l: clamp(1.2rem, 1.5vw, 1.5rem);
+  --t-m: 1.0625rem;
+  --t-body: 0.96875rem;
+  --t-s: 0.875rem;
+  --t-xs: 0.75rem;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-border: var(--border);
-  --color-panel: var(--panel);
-  --color-surface: var(--surface);
-}
+  /* Light Mode — Linear Crisp Porcelain & Lavender-Indigo (#FFFFFF / #111216 / #5E6AD2) */
+  --ground: #ffffff;
+  --surface: #f5f6f7;
+  --elevated: #ffffff;
+  --ink: #111216;
+  --muted: #555a66;
+  --subtle: #686e7a;
+  --line: #e5e7ec;
+  --line-ui: #ccd0db;
+  --accent: #4c58c6;
+  --accent-brand: #5e6ad2;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(94, 106, 210, 0.10);
+  --accent-2: #4c58c6;
+  --curtain: #08090a;
+  --card-shadow: none;
 
-[data-theme="dark"] {
-  --background: #111111;
-  --foreground: #f5f1e8;
-  --muted: #b7aea2;
-  --border: rgba(245, 241, 232, 0.16);
-  --panel: rgba(255, 255, 255, 0.03);
-  --surface: rgba(255, 255, 255, 0.05);
-  --signature-filter: invert(1);
+  /* Compatibility aliases for /result and /resume */
+  --background: var(--ground);
+  --foreground: var(--ink);
+  --border: var(--line);
+  --panel: var(--elevated);
 }
 
 [data-theme="light"] {
-  --background: #f5f1e8;
-  --foreground: #111111;
-  --muted: #5f5a52;
-  --border: rgba(17, 17, 17, 0.12);
-  --panel: rgba(255, 255, 255, 0.45);
-  --surface: rgba(212, 204, 188, 0.35);
-  --signature-filter: none;
+  --ground: #ffffff;
+  --surface: #f5f6f7;
+  --elevated: #ffffff;
+  --ink: #111216;
+  --muted: #555a66;
+  --subtle: #686e7a;
+  --line: #e5e7ec;
+  --line-ui: #ccd0db;
+  --accent: #4c58c6;
+  --accent-brand: #5e6ad2;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(94, 106, 210, 0.10);
+  --accent-2: #4c58c6;
+  --curtain: #08090a;
+  --card-shadow: none;
+}
+
+[data-theme="dark"] {
+  /* Dark Mode — Linear Midnight Obsidian & Lavender-Indigo (#08090A / #0F1011 / #5E6AD2) */
+  --ground: #08090a;
+  --surface: #0f1011;
+  --elevated: #18191a;
+  --ink: #f7f8f8;
+  --muted: #9ea4b0;
+  --subtle: #757a85;
+  --line: #23252a;
+  --line-ui: #34343a;
+  --accent: #828fff;
+  --accent-brand: #5e6ad2;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(94, 106, 210, 0.15);
+  --accent-2: #828fff;
+  --curtain: #f7f8f8;
+  --card-shadow: none;
+}
+
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-elevated: var(--elevated);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-line-ui: var(--line-ui);
+  --color-accent: var(--accent);
+  --color-accent-brand: var(--accent-brand);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-2: var(--accent-2);
+  --color-curtain: var(--curtain);
+  --color-background: var(--ground);
+  --color-foreground: var(--ink);
+  --color-border: var(--line);
+  --color-panel: var(--elevated);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-block-start: 5.5rem;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family:
-    "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  background-color: var(--ground);
+  color: var(--ink);
+  font-family: var(--f-sans);
+  font-size: var(--t-body);
+  line-height: 1.6;
+  font-kerning: normal;
+  overflow-x: clip;
+}
+
+.font-display {
+  font-family: var(--f-display);
+}
+
+.font-serif-editorial {
+  font-family: var(--f-serif);
+  font-weight: 400;
+}
+
+.meta-mono {
+  font-family: var(--f-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--foreground) 18%, transparent);
-}
-
-* {
-  box-sizing: border-box;
+  background: var(--accent);
+  color: var(--accent-ink);
 }
 
 a,
 button {
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
 
-html {
-  scroll-behavior: smooth;
+:focus-visible {
+  outline: 2px solid var(--accent-brand);
+  outline-offset: 3px;
 }
 
-.texture-overlay {
-  pointer-events: none;
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 120;
+  background: var(--accent);
+  color: var(--accent-ink);
+  padding: 0.75rem 1.125rem;
+  border-radius: 0.5rem;
+  font-size: var(--t-xs);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* GSAP motion visibility gates */
+html.motion [data-split],
+html.motion [data-reveal] {
+  visibility: hidden;
+}
+
+.split-line {
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.site-header {
+  background-color: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.3s ease, border-color 0.3s ease, backdrop-filter 0.3s ease;
+}
+
+html.is-scrolled .site-header {
+  background-color: color-mix(in srgb, var(--ground) 84%, transparent);
+  border-bottom-color: var(--line);
+  backdrop-filter: blur(16px);
+}
+
+#scroll-progress {
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+#curtain {
   position: fixed;
   inset: 0;
-  z-index: 0;
-  opacity: 0.32;
-  background-image:
-    linear-gradient(rgba(127, 127, 127, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(127, 127, 127, 0.035) 1px, transparent 1px),
-    radial-gradient(rgba(127, 127, 127, 0.08) 0.55px, transparent 0.7px);
-  background-size: 72px 72px, 72px 72px, 18px 18px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.45), transparent 88%);
+  z-index: 100;
+  pointer-events: none;
+  visibility: hidden;
+}
+
+#curtain .curtain__panel {
+  width: 100%;
+  height: 100%;
+  background: var(--curtain);
+}
+
+.haptic-pulse {
+  pointer-events: none;
+  position: fixed;
+  z-index: 110;
+  width: 24px;
+  height: 24px;
+  margin-left: -12px;
+  margin-top: -12px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--accent);
+  will-change: transform, opacity;
+}
+
+.surface-card {
+  background: var(--elevated);
+  border: 1px solid var(--line);
+  box-shadow: var(--card-shadow);
+}
+
+/* Letter roll micro-interaction */
+.roll {
+  display: inline-grid;
+  overflow: hidden;
+  line-height: 1.25;
+  vertical-align: middle;
+}
+
+.roll > span {
+  grid-area: 1 / 1;
+  transition: transform 0.38s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.roll > span + span {
+  transform: translateY(115%);
+}
+
+@media (hover: hover) {
+  .group\/nav:hover .roll > span,
+  .roll:hover > span {
+    transform: translateY(-115%);
+  }
+  .group\/nav:hover .roll > span + span,
+  .roll:hover > span + span {
+    transform: translateY(0);
+  }
+  .theme-switch:hover {
+    border-color: var(--ink);
+  }
+  .gallery-card:hover {
+    border-color: var(--line-ui);
+    transform: translateY(-3px);
+  }
+  .gallery-card-cover {
+    transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .gallery-card:hover .gallery-card-cover {
+    transform: scale(1.03);
+  }
+}
+
+.group\/nav:focus-visible .roll > span,
+.roll:focus-visible > span {
+  transform: translateY(-115%);
+}
+.group\/nav:focus-visible .roll > span + span,
+.roll:focus-visible > span + span {
+  transform: translateY(0);
+}
+
+/* Pointer-origin fill button */
+.btn-fill {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  transition: color 0.25s ease, transform 0.15s ease-out;
+}
+
+.btn-fill .btn__fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--accent);
+  clip-path: circle(0% at 50% 50%);
+}
+
+.btn-fill.is-filled,
+.btn-fill:active {
+  color: var(--accent-ink);
+}
+
+.btn-fill:active .btn__fill {
+  clip-path: circle(155% at 50% 50%);
+}
+
+/* Inline underline rise link */
+.link-rise {
+  text-decoration: none;
+  background: linear-gradient(var(--accent) 0 0) left bottom / 100% 1px no-repeat;
+  padding-bottom: 1px;
+  transition: background-size 0.3s cubic-bezier(0.165, 0.84, 0.44, 1), color 0.2s ease;
+}
+
+@media (hover: hover) {
+  .link-rise:hover {
+    background-size: 100% 0.2em;
+  }
+}
+
+.link-rise:focus-visible {
+  background-size: 100% 0.2em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boot-loader {
+    display: none !important;
+  }
+
+  html.motion [data-split],
+  html.motion [data-reveal] {
+    visibility: visible !important;
+  }
+
+  .site-header {
+    transition: none;
+  }
+
+  html.frame-away .site-header {
+    translate: none;
+  }
+
+  .roll > span {
+    transition: none;
+    translate: none !important;
+  }
+  .roll > span + span {
+    visibility: hidden;
+  }
+  .roll:focus-visible {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .gallery-card:hover,
+  .gallery-card:hover .gallery-card-cover {
+    transform: none;
+  }
+
+  .btn-fill:focus-visible {
+    color: var(--accent-ink);
+  }
+  .btn-fill:focus-visible .btn__fill {
+    clip-path: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) and (hover: hover) {
+  .roll:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .btn-fill:hover {
+    color: var(--accent-ink);
+  }
+  .btn-fill:hover .btn__fill {
+    clip-path: none;
+  }
 }

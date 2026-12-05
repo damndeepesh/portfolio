@@ -1,39 +1,43 @@
-# Deepesh Gupta — AI Engineer Portfolio
+# Deepesh Gupta - Associate AI Engineer Portfolio
 
 ## Identity
 - **Name**: Deepesh Gupta
+- **Role**: Associate AI Engineer at Magure (MagOneAI)
 - **Handle**: damndeepesh
-- **Role**: Associate AI Engineer @ Magure
-- **Location**: Kota, Rajasthan, India
 - **Email**: hello@deepeshgupta.dev
-- **Websites**: https://deepeshgupta.dev (portfolio), https://damndeepesh.dev (story & notes)
+- **Location**: Raipur, India (Remote)
+- **Bio**: Associate AI Engineer at Magure building MagOneAI, an enterprise agentic AI orchestration platform, alongside open-source developer tools Recalla and Vantage.
 
 ## Core Skills
-- **Languages**: Python, Rust, SQL, TypeScript, Java
-- **Frameworks & AI**: PyTorch, TensorFlow, LangChain, LlamaIndex, Hugging Face, FastAPI, OpenCV, YOLOv8
-- **Infrastructure**: Docker, Kubernetes, MLflow, GCP, Vertex AI, Cloud Run, SQLite, Vector DBs (FAISS, Pinecone, Chroma)
-- **Domains**: Agent Memory Systems, LLM Applications, RAG Architectures, Computer Vision, Document Intelligence
+- **Agentic Systems & MCP**: MCP, Agent memory, LangGraph, Multi-agent orchestration, Claude / OpenCode hooks, GUI agents, Voice pipelines, Agent evals
+- **LLM, RAG & Fine-Tuning**: RAG architectures, LoRA fine-tuning, Structured outputs, LangChain, LlamaIndex, Hugging Face, FAISS, Pinecone & Chroma
+- **Systems, Security & Vision**: Rust & Cargo, CycloneDX CBOM, SARIF 2.1.0, TLS & AST probing, Cross-platform CLIs, YOLOv8 & OpenCV, Vision-language models
+- **Backend, Cloud & Data**: Python, TypeScript, FastAPI, Next.js, SQL & SQLite, Docker & Kubernetes, GCP & Vertex AI, PyTorch & TensorFlow, MLflow
 
-## Key Projects
-1. **Recalla** (https://deepeshgupta.dev/recalla/): Local-first memory engine for Claude Code and Codex with source-linked staleness checks and token-budgeted context packing.
-2. **ComputerUSE**: Automated computer interaction agent combining vision understanding with LLM planning.
-3. **ResearchDigest**: AI Research Analysis Platform with semantic search and RAG summarization.
-4. **QuickTrack**: Real-time object detection and tracking with YOLOv8 and Streamlit.
-5. **MultiPDF ChatBot**: Document intelligence system using LangChain and FAISS.
+## Selected Work
+1. **Recalla** (`/work/recalla`, live at `/recalla`): Local-first Rust memory engine for coding agents with code-anchored provenance, pack ranking, and hooks for Claude Code, Codex, and OpenCode.
+2. **Vantage** (`/work/vantage`, live at `/vantage`): Post-quantum cryptographic security scanner discovering quantum-vulnerable cryptography across source code, TLS endpoints, dependencies, and CycloneDX CBOM / SARIF 2.1.0 outputs.
+3. **ComputerUse** (`/work/computeruse`): Automated computer interaction agent via GUI control and vision-language models.
+4. **VoiceAgent** (`/work/voiceagent`): Real-time conversational voice pipeline built for low-latency interaction.
+5. **ResearchDigest** (`/work/researchdigest`): AI Research Analysis Platform with semantic RAG retrieval across 10k+ indexed papers.
 
 ## Experience
-- **Associate AI Engineer** @ Magure (Jun 2026 – Present)
-- **AI Research Intern** @ Magure (Feb 2026 – Jun 2026)
-- **Localization Engineering Intern** @ Andovar (Jul 2024 – May 2025)
+- **Associate AI Engineer** @ Magure (Jun 2026 to Present)
+  - Engineering enterprise MCP connector infrastructure, durable execution integrations, and governed multi-agent workflows for MagOneAI (https://www.magureinc.com/magoneai).
+- **AI Research Intern** @ Magure (Feb 2026 to Jun 2026)
+  - Prototyped multi-agent workflows, MCP tool connectors, and retrieval pipelines advancing MagOneAI into production software.
+- **Localization Engineering Intern** @ Andovar (Jul 2024 to May 2025)
+  - Automated file processing across JSON, XML, TMX, PPTX, and DOCX formats, reducing manual engineering effort by 40%.
 
 ## Education
-- **B.Tech in Computer Science (AI & ML)** @ KK Modi University (2021 – 2025)
+- **B.Tech CSE (AI & ML)** @ KK Modi University (2021 - 2025)
+  - CGPA: 8.75 (179 credits)
 
 ## Links
 - **Portfolio**: https://deepeshgupta.dev
-- **Personal Story**: https://damndeepesh.dev
-- **Recalla**: https://deepeshgupta.dev/recalla/
+- **MagOneAI**: https://www.magureinc.com/magoneai
 - **GitHub**: https://github.com/damndeepesh
-- **LinkedIn**: https://www.linkedin.com/in/damndeepesh
+- **LinkedIn**: https://linkedin.com/in/damndeepesh
 - **Kaggle**: https://www.kaggle.com/damndeepesh
 - **X**: https://x.com/damndeepesh
+- **Academic Result Dashboard**: https://deepeshgupta.dev/result
